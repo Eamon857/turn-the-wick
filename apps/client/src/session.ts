@@ -6,6 +6,7 @@ import {modes} from './presets.ts';
 import {timing} from './art.ts';
 import {SharedSeat} from './shared-seat.ts';
 
+export const demo=import.meta.env.MODE==='demo';
 const endpoint=import.meta.env.VITE_SERVER_URL??location.origin;
 const tokenKey='codex.rejoin';
 function groupKey(){
@@ -49,6 +50,33 @@ export class Session{
     this.write({notice});clearTimeout(this.notification);
     this.notification=window.setTimeout(()=>this.write({notice:''}),3500);
   };
+  private demoWorker:Worker|null=null;
+  private demoStart(name:string,mode:'classic'|'sand'|'practice'){
+    const fail=()=>{
+      this.leave();
+      this.notify('试玩加载失败，请刷新或换用系统浏览器');
+    };
+    try{
+      this.practice=mode==='practice';
+      const worker=new Worker(import.meta.env.BASE_URL+'solo.js',{type:'module'});
+      this.demoWorker=worker;
+      worker.onerror=()=>{if(this.demoWorker===worker)fail();};
+      worker.onmessage=({data})=>{
+        if(this.demoWorker!==worker)return;
+        if(data.notice){this.notify(data.notice);return;}
+        const res=TablePacketSchema.safeParse(data.packet);
+        if(!res.success){fail();return;}
+        this.received=res.data;
+        this.drama.enqueue(res.data);
+        if(this.state.status!=='online')this.write({status:'online'});
+      };
+      const url=new URL(location.href);
+      url.searchParams.delete('practice');url.searchParams.delete('solo');
+      url.searchParams.set(this.practice?'practice':'solo',mode==='sand'?'sand':'1');
+      history.replaceState(null,'',url);
+      worker.postMessage({name,mode});
+    }catch{fail();}
+  }
   private practice=false;
   private together=false;
   private readonly invitedHome=new URLSearchParams(location.search).get('party')==='1';
@@ -117,6 +145,10 @@ export class Session{
   async join(name:string,{code,laws,launch,resumeOnly}:{code?:string;laws?:string[];launch?:'solo'|'practice'|'party';resumeOnly?:boolean}={}){
     if(this.state.status!=='idle')return;
     this.write({status:'joining',notice:''});
+    if(demo){
+      this.demoStart(name,launch==='practice'?'practice':laws?.includes('abyss')?'sand':'classic');
+      return;
+    }
     this.freshLaws=undefined;
     try{
       const client=new Client(endpoint);
@@ -162,6 +194,12 @@ export class Session{
     const practice=query.get('practice')==='1'&&!query.has('room');
     const aliases=['秋声','惊蛰','长夜','元宵','归雁','酒客','寒露','白芷','子夜','青岚','雨生','赤檀'];
     const name=siteData.getItem('codex.name')||aliases[Math.floor(Math.random()*aliases.length)]!;
+    if(demo){
+      const solo=query.get('solo');
+      if(practice)await this.join(name,{launch:'practice'});
+      else if(solo==='1'||solo==='sand')await this.join(name,{launch:'solo',laws:solo==='sand'?modes.sand.laws:[]});
+      return;
+    }
     const party=query.get('party')==='1'&&!query.has('room');
     // 邀请只决定主页的主按钮。首次进入和过期票据都不得自动占座。
     if(party)siteData.setItem('lantern.introduced','yes');
@@ -200,7 +238,17 @@ export class Session{
   act=(turn:string,action:Extract<Command,{type:'ACTION'}>['action'])=>{
     if(this.offers(turn,action))this.send({type:'ACTION',turn,action});
   };
-  send=(c:Command)=>{if(this.room?.connection.isOpen)this.room.send('cmd',c);};
+  send=(c:Command)=>{
+    if(demo){
+      if(c.type==='LOBBY'){
+        const name=this.received?.members[0]?.name??'秋声';
+        const laws=this.received?.laws??[];
+        this.leave();void this.join(name,{launch:'solo',laws});
+      }else this.demoWorker?.postMessage(c);
+      return;
+    }
+    if(this.room?.connection.isOpen)this.room.send('cmd',c);
+  };
   social=(msg:Social)=>{
     if(this.practice||!this.room?.connection.isOpen)return;
     const now=performance.now();
@@ -215,11 +263,12 @@ export class Session{
   private reset(){
     this.shared.release();this.room=null;this.received=null;this.practice=false;this.together=false;tabData.removeItem(tokenKey);
     const url=new URL(location.href);url.searchParams.delete('room');url.searchParams.delete('practice');url.searchParams.delete('solo');url.searchParams.delete('party');url.searchParams.delete('enter');
-    if(this.invitedHome)url.searchParams.set('party','1');
+    if(!demo&&this.invitedHome)url.searchParams.set('party','1');
     history.replaceState(null,'',url);
     this.drama.clear();this.write(initial);
   }
   leave(){
+    this.demoWorker?.terminate();this.demoWorker=null;
     const room=this.room;this.reset();
     void room?.leave();
   }

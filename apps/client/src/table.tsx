@@ -2,7 +2,7 @@ import {siteData} from './storage.ts';
 import {useEffect,useState,useRef,lazy,Suspense} from 'react';
 import type {PlayerAction,PlayerViewState,TablePacket} from '@codex-table/protocol/client';
 import {publicSubtotal} from '@codex-table/protocol/client';
-import {session,type ConnectionState} from './session.ts';
+import {demo,session,type ConnectionState} from './session.ts';
 import {Ledger} from './ledger.tsx';
 import {actionLabel,faceFor,phaseLabel,guide,forecasts,cutReady,powerHint,tileId,eliminationReason} from './controls.ts';
 import {Mark} from './icons.tsx';
@@ -265,7 +265,7 @@ export default function Table({state}:{state:ConnectionState}){
      <Stage quality={quality} onLost={fallback}/>
    </Suspense>}
    <header className="gamebar">
-    <span>{packet.practice?'练习桌':'桌号 '+packet.code}</span><i/><span>第 {v.round} 轮</span><i/><b>{phaseLabel[v.phase]}</b>
+    <span>{packet.practice?'练习桌':demo?'单人试玩':'桌号 '+packet.code}</span><i/><span>第 {v.round} 轮</span><i/><b>{phaseLabel[v.phase]}</b>
     {!packet.practice&&<Clock state={state}/>} 
     {paper?<button onClick={()=>allowsScene()?changeLayout(false):showTray(true)}>{allowsScene()?'立体桌':'轻量桌'}</button>:<button aria-label="切换画质" onClick={()=>{const next=quality==='auto'?'high':quality==='high'?'standard':'auto';setQuality(next);siteData.setItem('lantern.quality',next);}}>{mode}</button>}
    </header>

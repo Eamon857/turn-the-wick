@@ -21,8 +21,8 @@ async function decoders(device:WebGPURenderer){
   if(!/^(blob:|data:image\/)/.test(url))throw Error('GLB 只能使用内嵌纹理');
   return url;
  });
- const draco=new DRACOLoader().setDecoderPath('/codecs/draco/gltf/').setWorkerLimit(2);
- const basis=new KTX2Loader().setTranscoderPath('/codecs/basis/').setWorkerLimit(2).detectSupport(device);
+ const draco=new DRACOLoader().setDecoderPath(import.meta.env.BASE_URL+'codecs/draco/gltf/').setWorkerLimit(2);
+ const basis=new KTX2Loader().setTranscoderPath(import.meta.env.BASE_URL+'codecs/basis/').setWorkerLimit(2).detectSupport(device);
  return {loader:new GLTFLoader(manager).setDRACOLoader(draco).setKTX2Loader(basis),draco,basis};
 }
 
@@ -53,7 +53,7 @@ function finish(mesh:Mesh){
 
 async function loadPart(key:Name,version:string,cache:ReturnType<typeof decoders>){
  const [{loader},reply]=await Promise.all([
-  cache,fetch('/models/'+key+'.glb?v='+encodeURIComponent(version)),
+  cache,fetch(import.meta.env.BASE_URL+'models/'+key+'.glb?v='+encodeURIComponent(version)),
  ]);
  if(!reply.ok)throw Error(key);
  const asset=await loader.parseAsync(await reply.arrayBuffer(),'');
@@ -111,7 +111,7 @@ export function Models({children}:{children:ReactNode}){
    requestAnimationFrame(()=>dispose(previous));
   };
   import.meta.hot?.on('codex:slots',change);
-  void fetch('/models/slots.json',{cache:'no-cache'}).then(res=>res.json() as Promise<Manifest>)
+  void fetch(import.meta.env.BASE_URL+'models/slots.json',{cache:'no-cache'}).then(res=>res.json() as Promise<Manifest>)
    .then(data=>{if(generation===0)void change(data);}).catch(()=>undefined);
   return ()=>{generation++;import.meta.hot?.off('codex:slots',change);dispose(current);};
  },[device]);

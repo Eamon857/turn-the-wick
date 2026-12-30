@@ -2,7 +2,7 @@ import {useLayoutEffect,useRef} from 'react';
 import {type Desk,useDesk} from './desk.ts';
 import {cutReady,faceFor} from './controls.ts';
 import {metrics,timing} from './art.ts';
-import {session} from './session.ts';
+import {demo,session} from './session.ts';
 
 type Hint={
  n:number;
@@ -129,7 +129,7 @@ export function LessonEnd(){
    <p className="lesson-recap" data-step={steps}>学会啦！正式局第4轮起可撤离，最多打7轮。<br/>金币纹章冲高分，暗蚀最高直接出局！</p>
    <button className="gold" onClick={()=>{session.leave();void session.join(me.name,{launch:'solo'});}}>单人开局</button>
    <div className="lesson-links">
-    <button className="textual" onClick={()=>{session.leave();void session.join(me.name);}}>约朋友</button>
+    {!demo&&<button className="textual" onClick={()=>{session.leave();void session.join(me.name);}}>约朋友</button>}
     <button className="textual" onClick={()=>session.practiceAgain(me.name)}>再练一次</button>
     <button className="textual" onClick={()=>session.leave()}>返回首页</button>
    </div>

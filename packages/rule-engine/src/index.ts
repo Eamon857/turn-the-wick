@@ -1,4 +1,4 @@
-export {newGame,applyAction,replay,type GameConfig} from './game.ts';
+export {newGame,applyAction,sameAction,replay,type GameConfig} from './game.ts';
 export {IllegalAction,type Seat,type Step} from './model.ts';
 export {catalog,standardLaws,sandboxLaws,selectLaws,has} from './laws.ts';
 export {stateHash} from './random.ts';

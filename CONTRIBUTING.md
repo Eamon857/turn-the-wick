@@ -31,3 +31,9 @@ pnpm build
 ## Before a pull request
 
 Run the four checks above. Keep changes focused. For a rule change, include a seed and minimal action sequence. For UI work, show both touch and mouse layouts. Please do not include personal data, credentials, live invites or unlicensed assets.
+
+## 静态试玩 · Browser demo
+
+运行 `pnpm build:demo` 生成 `apps/client/dist-demo/`，在静态站点的 `/turn-the-wick/` 路径提供该目录。发布分支为 `gh-pages`。入口支持 `?practice=1`、`?solo=1` 与 `?solo=sand`，追加 `#lite` 可跳过 3D 资源。
+
+单人版把规则和 AI 放进独立的 Web Worker，每个标签页只开一局。刷新会清空进度。多人版仍由 Colyseus 裁决，不加载单人 Worker。不要把单人模式当作多人联机的安全边界。

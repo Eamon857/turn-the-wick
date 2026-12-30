@@ -159,7 +159,7 @@ class Score {
       if(id!==this.pending)return;
       let buffer=this.buffers.get(track);
       if(!buffer){
-        const resp=await fetch(cfg.tracks[track].src,{signal:controller.signal});
+        const resp=await fetch(import.meta.env.BASE_URL+cfg.tracks[track].src.replace(/^\//,''),{signal:controller.signal});
         if(!resp.ok)throw Error('音轨加载失败');
         buffer=await ctx.decodeAudioData(await resp.arrayBuffer());
         if(id!==this.pending)return;

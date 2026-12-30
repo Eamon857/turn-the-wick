@@ -1,6 +1,5 @@
-import {isDeepStrictEqual} from 'node:util';
 import {GameStateSchema,type GameState,type PlayerAction,type PlayerViewState} from '@codex-table/protocol';
-import {newGame,project} from '@codex-table/rule-engine';
+import {newGame,project,sameAction} from '@codex-table/rule-engine';
 
 // 固定教学牌序，只交换原牌库中的实体，不改收益、暗蚀或输赢判定。
 export function lesson(gameId:string){
@@ -57,7 +56,7 @@ export function guidedAction(s:GameState,action:PlayerAction){
        s.treasurePiles.find(p=>p.pileId===source.pileId)?.cards[source.index]?.faceUp===false &&
        !action.partitions[i]?.some(p=>p.index===source.index&&p.pileId===source.pileId)));
    }
-   return isDeepStrictEqual(o,action);
+   return sameAction(o,action);
  });
 }
 

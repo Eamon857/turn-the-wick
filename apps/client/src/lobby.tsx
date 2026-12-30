@@ -1,7 +1,7 @@
 import {siteData} from './storage.ts';
 import {useState,type FormEvent} from 'react';
 import {NameSchema,InvitationSchema,type TablePacket} from '@codex-table/protocol/client';
-import {session} from './session.ts';
+import {demo,session} from './session.ts';
 import {Invite} from './invite.tsx';
 import {Mark,Sigil} from './icons.tsx';
 
@@ -36,6 +36,26 @@ export function Entry({busy,startAudio}:{busy:boolean;startAudio:()=>void}){
   startCustom=kind==='create'&&mode==='custom';
   void session.join(res.data,{laws:modes[mode].laws,...(kind==='create'?{}:{launch:kind})});
  }
+ if(demo)return <main className="foyer">
+  <section className="entry">
+   <div className="crest-line"><i/><Mark size={58}/><i/></div>
+   <h1 aria-label="拨灯见鬼"><span>拨</span><span>灯</span><span>见</span><span>鬼</span></h1>
+   <div className="roman imprint" lang="en">TURN THE WICK</div>
+   <div className="motto"><i/>暖灯分金，蓝灯见蚀。<i/></div>
+   <p className="subtle">浏览器单人试玩 · 与三名 AI 同桌</p>
+   <div className="opening">
+    <button className="gold" disabled={busy} onClick={event=>enter(event,'practice')}>新手教程</button>
+    <button className="outline" disabled={busy} onClick={event=>enter(event,'solo')}>单人开局</button>
+   </div>
+   <div className="entry-links">
+    <button className="textual" disabled={busy} onClick={()=>{
+      startAudio();void session.join(name,{launch:'solo',laws:modes.sand.laws});
+    }}>沉沙棋局</button><i/>
+    <a href="https://github.com/Eamon857/turn-the-wick" style={{color:'var(--gold)',marginTop:14}}>GitHub</a>
+   </div>
+   <p className="subtle">{busy?'正在点灯…':'无需登录 · 刷新后重新开始'}</p>
+  </section>
+ </main>;
  return <main className="foyer">
   <form className="entry" onSubmit={event=>enter(event)}>
    <div className="crest-line"><i/><Mark size={58}/><i/></div>

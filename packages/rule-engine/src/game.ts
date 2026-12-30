@@ -122,13 +122,16 @@ function matches(a:unknown,b:unknown):boolean{
   return fields.length===Object.keys(b).length && fields.every(([key,value])=>matches(value,Reflect.get(b,key)));
 }
 
+// The wire schema can reorder fields. Compare parsed actions structurally on both hosts.
+export function sameAction(a:PlayerAction,b:PlayerAction){return matches(a,b);}
+
 // 外部意图一律经过运行时校验和当前权限验证。自定义切堆另按位置全排列验证。
 export function applyAction(previous:GameState,input:unknown):Step{
   const parsed=PlayerActionSchema.safeParse(input);
   requireRule(parsed.success,'行动格式不合法');
   const a=parsed.data;
   const legal=optionsFor(previous,a.seat);
-  requireRule(legal.some(o=>o.type===a.type&&(a.type==='CUT_PILES'||matches(o,a))),'阶段、座位或操作不合法');
+  requireRule(legal.some(o=>o.type===a.type&&(a.type==='CUT_PILES'||sameAction(o,a))),'阶段、座位或操作不合法');
   const t=fork(previous);
   const s=t.state,p=at(s,a.seat);
   switch(a.type){

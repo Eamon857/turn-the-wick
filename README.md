@@ -1,10 +1,16 @@
 <div align="center">
 
-<img src="docs/images/cover.jpg" width="100%" alt="拨灯见鬼 · TURN THE WICK · 暖灯分金，蓝灯见蚀。">
+<a href="https://eamon857.github.io/turn-the-wick/?practice=1"><img src="docs/images/cover.jpg" width="100%" alt="拨灯见鬼 · TURN THE WICK · 暖灯分金，蓝灯见蚀。"></a>
+
+### [**▶ 在线试玩 · 90 秒新手教程**](https://eamon857.github.io/turn-the-wick/?practice=1)
+
+[直接开局 · 对战三名 AI](https://eamon857.github.io/turn-the-wick/?solo=1)　·　[手机轻量试玩](https://eamon857.github.io/turn-the-wick/?solo=1#lite)　·　[沉沙棋局](https://eamon857.github.io/turn-the-wick/?solo=sand)
+
+免登录，点开就能玩。试玩在你的浏览器中运行，刷新会重新开局。
 
 **3–6 人联机桌游　·　手机与电脑同桌　·　单人可加 AI　·　无需开麦**
 
-[English](README.en.md)　⁕　[开一桌](#开一桌)　⁕　[怎么玩](#怎么玩)　⁕　[参与开发](CONTRIBUTING.md)　⁕　[MIT](LICENSE)
+[English](README.en.md)　⁕　[和朋友联机](#和朋友联机)　⁕　[怎么玩](#怎么玩)　⁕　[参与开发](CONTRIBUTING.md)　⁕　[MIT](LICENSE)
 
 </div>
 
@@ -14,7 +20,9 @@
 
 **这堆牌，你愿意出几金？**
 
-## 开一桌
+## 和朋友联机
+
+上方的公开试玩是独立的单人桌。想和朋友同桌时，只需要一位桌主运行联机版。
 
 在一台装有 **Node.js 24** 和 **pnpm 11.25.0** 的电脑上运行以下命令。其他玩家只需浏览器。
 

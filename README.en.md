@@ -1,11 +1,17 @@
 <div align="center">
 
-<img src="docs/images/cover.jpg" width="100%" alt="TURN THE WICK · 拨灯见鬼">
+<a href="https://eamon857.github.io/turn-the-wick/?practice=1"><img src="docs/images/cover.jpg" width="100%" alt="TURN THE WICK · 拨灯见鬼"></a>
+
+### [**▶ Play now · Guided tutorial**](https://eamon857.github.io/turn-the-wick/?practice=1)
+
+[Play against three bots](https://eamon857.github.io/turn-the-wick/?solo=1)　·　[Lightweight mode](https://eamon857.github.io/turn-the-wick/?solo=1#lite)　·　[Hex board](https://eamon857.github.io/turn-the-wick/?solo=sand)
+
+No account or install needed. Chinese UI. Single-player demo, resets on refresh.
 
 **A browser tabletop game for 3–6 players**  
 Hidden information · Set collection · Push your luck
 
-[简体中文](README.md) · [Play locally](#play-locally) · [How a round works](#how-a-round-works) · [Contribute](#contribute)
+[简体中文](README.md) · [Host multiplayer](#host-multiplayer) · [How a round works](#how-a-round-works) · [Contribute](#contribute)
 
 </div>
 
@@ -13,7 +19,7 @@ You have three raven crests. A fourth would add seven points to your set. Your r
 
 In the classic game, whoever carries the most corruption at the final reveal is out, even if they have the highest score. Everyone else counts their gold, crest sets and sealed relics. From round four, you can pull the lever and walk away. Every player who leaves makes the next round more dangerous for those still at the table.
 
-## Play locally
+## Host multiplayer
 
 Use **Node.js 24** and **pnpm 11.25.0** on the host computer. Other players just need a browser. The game interface is in Simplified Chinese.
 

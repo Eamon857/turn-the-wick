@@ -123,8 +123,28 @@ function modelSlots():Plugin{
  };
 }
 const service='http://127.0.0.1:'+(process.env.PORT??2567);
-export default defineConfig({
-  plugins:[modelSlots(),localCodecs(),staticRuntime()],
+// Standalone Pages build. The dedicated worker is never an input of the networked client.
+export default defineConfig(({mode})=>({
+  build:{
+    target:'es2022',chunkSizeWarningLimit:2400,cssMinify:'esbuild',
+    ...(mode==='demo'?{
+      assetsInlineLimit:0,
+      license:{fileName:'dependencies.md'},
+      rolldownOptions:{
+        input:{index:fileURLToPath(new URL('./index.html',import.meta.url)),
+          solo:fileURLToPath(new URL('../server/src/demo.worker.ts',import.meta.url))},
+        output:{entryFileNames:chunk=>chunk.name==='solo'?'solo.js':'assets/[name]-[hash].js'},
+      },
+    }:{emptyOutDir:process.env.KEEP_PREVIOUS_BUILD!=='1',assetsInlineLimit:2048}),
+  },
+  plugins:[modelSlots(),localCodecs(),staticRuntime(),mode==='demo'&&{
+    name:'single-player-metadata',
+    transformIndexHtml(html){
+      return html.replace('<title>拨灯见鬼','<title>在线试玩 · 拨灯见鬼')
+        .replace(/<meta (name="description"|property="og:description") content="[^"]+"\/>/g,
+          '<meta $1 content="独自上桌，与 AI 过招。无需下载或登录，支持新手教程、暗灯分金和沉沙棋局。"/>');
+    },
+  }],
   resolve:{dedupe:['three','react','react-dom']},
   server:{
     port:5173,strictPort:true,
@@ -143,5 +163,4 @@ export default defineConfig({
     watch:{ignored:['**/.data/**','**/output/**','**/tmp/**','**/.research/**']},
   },
   optimizeDeps:{include:['three','three/webgpu','three/tsl','react','react-dom/client','@react-three/fiber','@react-three/rapier','@colyseus/sdk']},
-  build:{emptyOutDir:process.env.KEEP_PREVIOUS_BUILD!=='1',cssMinify:'esbuild',target:'es2022',chunkSizeWarningLimit:2400,assetsInlineLimit:2048},
-});
+}));

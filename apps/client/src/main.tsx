@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client';
 import { applyPalette } from './art.ts';
 import { allowsScene,preferPaper,selectPaper,setLoadingMode } from './display-mode.ts';
 import { Entry, Lobby } from './lobby.tsx';
-import { session } from './session.ts';
+import {demo,session} from './session.ts';
 import { Mark } from './icons.tsx';
 import { Music } from './audio/music.tsx';
 import { Call } from './audio/call.tsx';
@@ -59,7 +59,7 @@ function LayoutChoice(){
  const [light,change]=useState(preferPaper);
  return <button title="轻量桌可跳过 3D 下载" aria-pressed={light} aria-label="轻量牌桌" onClick={()=>{
    selectPaper(!light);change(!light);
-   session.notify(light?'本页使用立体桌':'本页使用轻量牌桌，与朋友正常联机');
+   session.notify(light?'本页使用立体桌':demo?'本页使用轻量牌桌':'本页使用轻量牌桌，与朋友正常联机');
  }}>{light?'轻量开':'轻量'}</button>;
 }
 function App(){
@@ -137,8 +137,9 @@ function App(){
  return <>
    <nav className="tools">
     {!s.packet?.view&&<><LayoutChoice/><b/></>}
-    {s.packet&&!s.packet.practice&&<><Call/><b/></>}
+    {!demo&&s.packet&&!s.packet.practice&&<><Call/><b/></>}
     {s.packet?.practice&&s.packet.view?.phase!=='FINALE'&&<><button onClick={()=>session.leave()}>退出教程</button><b/></>}
+    {demo&&s.packet&&!s.packet.practice&&<><button onClick={()=>session.leave()}>退出试玩</button><b/></>}
     <Music silence={()=>toggleEffects(true)}/><b/>
     <button data-sound-switch="" title={mute?'打开动作音效和暗室环境声':'关闭动作音效和暗室环境声'} aria-pressed={!mute} aria-label={mute?'打开音效':'关闭音效'} onClick={()=>toggleEffects(!mute)}>{mute?'音效关':'音效开'}</button><b/>
     <button aria-expanded={rules} onClick={()=>setRules(!rules)}>桌规</button>
@@ -150,5 +151,8 @@ function App(){
    {s.status==='dropped'&&<div className="notice">暂时断线，正在恢复席位…</div>}
    {s.notice&&<div role="status" className="notice">{s.notice}</div>}
  </>;
+}
+if(demo){
+  document.title='在线试玩 · 拨灯见鬼 · TURN THE WICK';
 }
 createRoot(document.getElementById('root')!).render(<App/>);
