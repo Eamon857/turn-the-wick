@@ -1,0 +1,35 @@
+{
+  "name": "@codex-table/client",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@codex-table/protocol": "workspace:*",
+    "@colyseus/sdk": "0.18.11",
+    "@fontsource-variable/noto-serif-sc": "6.0.0",
+    "@fontsource/cormorant-garamond": "6.0.1",
+    "@fontsource/ma-shan-zheng": "6.0.0",
+    "@react-three/fiber": "9.8.2",
+    "@react-three/rapier": "2.2.0",
+    "livekit-client": "2.26.3",
+    "qrcode-generator": "2.0.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.188.0",
+    "esbuild": "0.27.4",
+    "vite": "8.4.6"
+  }
+}

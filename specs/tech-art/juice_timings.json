@@ -1,0 +1,145 @@
+{
+  "cardHover": {
+    "liftMeters": 0.032,
+    "tiltDeg": 6,
+    "durationMs": 120,
+    "easing": "easeOutBack"
+  },
+  "cardSlam": {
+    "flightMs": 220,
+    "arcHeightMeters": 0.16,
+    "randomYawDegRange": [
+      -2.5,
+      2.5
+    ],
+    "cameraShakeImpulse": 0.012
+  },
+  "dramaCascade": {
+    "initialIntervalMs": 360,
+    "minIntervalMs": 170,
+    "decayFactor": 0.86,
+    "pitchSemitoneStep": 1,
+    "maxSemitoneBoost": 12
+  },
+  "suspenseSilenceLeadMs": 150,
+  "handSpring": {
+    "stiffness": 170,
+    "damping": 23,
+    "maxTiltDeg": 21,
+    "velocityToTilt": 0.00025
+  },
+  "gesture": {
+    "gazeHz": 15,
+    "leverHoldMs": 330,
+    "dragThresholdPx": 9,
+    "pointMs": 1450,
+    "tasselSpeed": 1.32,
+    "sway": 0.087,
+    "nodSpeed": 1.37,
+    "glanceSpeed": 0.78,
+    "shakeMs": 700,
+    "knockMs": 380,
+    "breath": 0.014,
+    "blinkMs": 169,
+    "blinkIntervalMs": 4420,
+    "blinkJitterMs": 1190,
+    "smileMs": 820,
+    "smilePeakMs": 285
+  },
+  "filterFadeMs": 460,
+  "boardLiftMs": 850,
+  "beatMs": 175,
+  "revealMs": 490,
+  "audio": {
+    "pitchVariance": 0.05,
+    "woodHz": 98,
+    "effectsGain": 0.24,
+    "duckFloor": 0.09,
+    "roomGain": 0.075,
+    "wickGain": 0.13,
+    "airHz": 124,
+    "blueAirHz": 168,
+    "wickHz": 520,
+    "blueWickHz": 760,
+    "breathHz": 0.14,
+    "flutterHz": 3.4,
+    "roomFadeSeconds": 0.42,
+    "duckAttackSeconds": 0.014,
+    "duckReleaseSeconds": 0.37,
+    "roomWet": 0.15,
+    "roomTailSeconds": 0.188,
+    "reflectionsMs": [
+      6.2,
+      11.8,
+      17.1,
+      23.6,
+      36.1
+    ],
+    "firstVoiceIceMs": 4200,
+    "retryVoiceIceMs": 7000
+  },
+  "motionDamping": 11,
+  "sand": {
+    "tossMs": 565,
+    "settleMs": 260,
+    "diceMoveMs": 390,
+    "collapseMs": 680,
+    "shutterMs": 435,
+    "staggerMs": 47
+  },
+  "guide": {
+    "pulseMs": 1580
+  },
+  "score": {
+    "volumePercent": 30,
+    "inGameGain": 0.48,
+    "voiceGain": 0.3,
+    "attackSeconds": 0.45,
+    "releaseSeconds": 1.2,
+    "speechAttackSeconds": 0.12,
+    "speechReleaseSeconds": 0.9,
+    "volumeGlideSeconds": 0.045,
+    "minRestSeconds": 35,
+    "loadWaitMs": 14000,
+    "pauseMs": 75,
+    "phrases": {
+      "invitation": [
+        0.58,
+        13.1
+      ],
+      "secrets": [
+        13.85,
+        26.55
+      ],
+      "counteroffer": [
+        28.03,
+        41.46
+      ],
+      "verdict": [
+        42.24,
+        54
+      ]
+    },
+    "tracks": {
+      "halfmoon": {
+        "title": "半盏月",
+        "src": "/sound/halfmoon.mp3",
+        "seconds": 105,
+        "featureAt": 66
+      },
+      "intrigue": {
+        "title": "各怀鬼胎",
+        "src": "/sound/intrigue.mp3",
+        "seconds": 54,
+        "featureAt": 28
+      }
+    }
+  },
+  "filter": {
+    "waveDurationMs": 1480,
+    "incensePeriod": 10.8,
+    "amberDriftSpeed": 0.177,
+    "runeSpeed": 0.135,
+    "pulseHz": 0.61
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "codex-table",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": "^22.18.0 || ^24.0.0 || >=26.0.0"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r run typecheck && tsc -p tsconfig.json",
+    "test": "vitest run",
+    "lint": "eslint apps/client/src apps/client/test apps/client/vite.config.ts apps/server/src apps/server/test packages scripts playwright.config.ts vitest.config.ts eslint.config.mjs --max-warnings 0",
+    "build": "pnpm -r run build",
+    "dev": "pnpm --parallel --filter @codex-table/server --filter @codex-table/client run dev",
+    "sim:soak": "node apps/server/test/soak.ts",
+    "sim:balance": "pnpm --filter @codex-table/sim-bots run balance",
+    "test:e2e": "pnpm run build && playwright test",
+    "start": "pnpm --filter @codex-table/server start"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.5",
+    "eslint": "10.17.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.72.0",
+    "vitest": "5.1.2",
+    "@playwright/test": "1.66.1",
+    "vite": "8.4.6",
+    "prettier": "3.8.1"
+  },
+  "license": "MIT",
+  "description": "Turn the Wick · 拨灯见鬼 — a 3–6 player 3D tabletop game for the browser",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Eamon857/turn-the-wick.git"
+  }
+}

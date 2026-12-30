@@ -1,0 +1,20 @@
+{
+  "name": "@codex-table/rule-engine",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "codex-build": "./dist/src/index.js",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json --noEmit false --outDir dist --rewriteRelativeImportExtensions true"
+  },
+  "dependencies": {
+    "@codex-table/protocol": "workspace:*",
+    "@noble/hashes": "2.0.1"
+  }
+}

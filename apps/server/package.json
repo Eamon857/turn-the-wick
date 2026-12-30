@@ -1,0 +1,36 @@
+{
+  "name": "@codex-table/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "codex-build": "./dist/index.js",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json --noEmit false --outDir dist --rewriteRelativeImportExtensions true",
+    "dev": "node --watch src/main.ts",
+    "start": "node --conditions=codex-build dist/main.js"
+  },
+  "dependencies": {
+    "@codex-table/protocol": "workspace:*",
+    "@codex-table/rule-engine": "workspace:*",
+    "@codex-table/sim-bots": "workspace:*",
+    "@colyseus/core": "0.18.31",
+    "@colyseus/schema": "5.0.53",
+    "@colyseus/better-call": "1.3.5",
+    "@colyseus/ws-transport": "0.18.4",
+    "express": "5.3.0",
+    "livekit-server-sdk": "2.21.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@colyseus/sdk": "0.18.11",
+    "@types/ws": "8.18.2",
+    "ws": "8.19.0"
+  }
+}

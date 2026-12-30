@@ -1,0 +1,91 @@
+.paper-table {
+  position:absolute;inset:76px max(18px,env(safe-area-inset-right)) 10px max(18px,env(safe-area-inset-left));
+  overflow:auto;overscroll-behavior:contain;z-index:3;touch-action:pan-y;color:var(--paper);text-align:center;
+  padding-bottom:max(35px,env(safe-area-inset-bottom));
+}
+.game[data-paper=true] {touch-action:auto;background:linear-gradient(#120c07ed,#100906ed),var(--foyer-art) 76% 20%/cover}
+.paper-table button{min-height:40px;padding:5px 10px;letter-spacing:.03em;color:var(--paper);font-size:15px;line-height:1.45}
+.paper-table button:hover,.paper-table button[aria-pressed=true]{color:var(--amber)}
+.paper-mat{
+  max-width:820px;padding:24px clamp(14px,3vw,44px) 26px;margin:auto;
+  background:repeating-linear-gradient(117deg,#705e1308 0px,#27140021 1px,transparent 2px,transparent 3px),
+   radial-gradient(ellipse at 47% 24%,color-mix(in srgb,var(--felt) 90%,var(--amber)),var(--felt) 55%,#0a130d);
+  border:7px double #694e31;box-shadow:inset 0 0 40px #090601b7,0 10px 50px #0008;
+}
+.paper-strip,.paper-actions,.paper-account,.paper-hand{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}
+.paper-strip,.paper-strip button{color:var(--gold);font-size:14px}
+.paper-strip button{padding-inline:6px;min-height:29px}
+.paper-strip [data-current=true]{color:var(--amber);border-bottom:1px solid}
+.paper-account{justify-content:space-between;border-block:1px solid var(--hair);margin:14px 0;gap:4px;font-size:15px}
+.paper-account strong{font:400 22px/1.3 var(--brush)}
+.paper-account button{color:var(--gold)}
+.paper-mat h2{margin:18px auto;font-size:19px;line-height:1.56;color:var(--paper)}
+.paper-piles>div{display:flex;align-items:center;text-align:left;gap:12px;min-height:52px;border-bottom:1px solid var(--hair)}
+.paper-piles>div[data-current=true]{background:#9e2a2228}
+.paper-piles b{font:400 22px/1.1 var(--brush);color:var(--amber)}
+.paper-piles b small{display:block;font:12px var(--book)}
+.paper-piles>div>div{flex:1;display:flex;flex-wrap:wrap;gap:5px;padding-block:6px}
+.paper-piles [data-ink]{color:var(--gold);font-size:14px;border:1px solid var(--hair);padding-inline:9px}
+.paper-piles [data-ink=PUBLIC]{color:var(--wood);background:linear-gradient(120deg,#efdcb4,#d3be96)}
+.paper-table [data-ink=HINT]{color:var(--blue);border-color:var(--blue)}
+.paper-table [data-ink][aria-pressed=true]{color:var(--paper);background:var(--wax);border-color:var(--gold)}
+.paper-table[data-blue=true] .paper-mat{box-shadow:inset 0 0 100px #16789d63,inset 0 0 12px #0c1728}
+.paper-actions{margin:17px 0}
+.paper-actions button,.paper-piles .paper-pick{
+  color:var(--gold);padding:10px 15px;background:linear-gradient(112deg,#492f19,#27170d);
+  box-shadow:inset 0 0 0 2px var(--wood),inset 0 0 0 3px var(--hair);border:1px solid #947042;
+}
+.paper-actions button:first-child{background:linear-gradient(120deg,#8d3127,#58180e);color:var(--paper)}
+.paper-hand{gap:10px;align-items:end;margin:14px 0}
+.paper-hand button{display:grid;padding:0;gap:6px;justify-items:center;font-size:13px}
+.paper-hand canvas{width:clamp(74px,10vw,105px);box-shadow:0 7px 10px #0005}
+.paper-hand button[aria-pressed=true] canvas{translate:0 -5px;outline:2px solid var(--amber)}
+.paper-inspect,.paper-lesson{padding:12px;background:linear-gradient(90deg,transparent,#211610af,transparent);line-height:1.7;font-size:15px}
+.paper-inspect span{display:block}
+.paper-inspect b,.paper-lesson b{font-size:16px;color:var(--gold)}
+.paper-lesson p{margin:4px}
+.paper-welcome .paper-actions{margin:8px 0 16px}
+@media(max-height:460px) and (orientation:landscape){
+ .paper-welcome{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+ .paper-welcome .paper-lesson{padding:4px}
+ .paper-welcome .paper-actions{margin:0}
+ .paper-welcome .paper-actions button{white-space:nowrap}
+}
+.paper-field{position:relative;aspect-ratio:1;max-width:420px;margin:auto;font-size:14px}
+.paper-field button{position:absolute;width:13%;height:14.6%;min-height:0;padding:0;transform:translate(-50%,-50%);
+ clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);font-size:13px;letter-spacing:0;
+ background:linear-gradient(145deg,#c1905d,#896039);opacity:1;color:var(--wood);overflow-wrap:anywhere}
+.paper-field button:not(:disabled){background:var(--gold);color:var(--wood)}
+.paper-field button[data-self=true]{background:var(--wax);color:var(--paper)}
+.paper-field button small{color:var(--felt);display:block;line-height:1}
+@media(max-width:750px),(orientation:portrait){
+ .paper-table{inset:calc(max(6px,env(safe-area-inset-top)) + 78px) 6px 0}
+ .paper-mat{padding:10px;border-width:5px}
+ .paper-strip{gap:4px 9px;font-size:13px}.paper-strip button{font-size:13px;padding-inline:2px}
+ .paper-account{margin:6px 0;font-size:14px}.paper-account strong{font-size:18px}
+ .paper-account button{padding-inline:4px;font-size:14px}.paper-mat h2{font-size:16px;margin:12px 0}
+ .paper-piles>div{gap:6px}.paper-piles b{font-size:18px}.paper-piles [data-ink]{font-size:13px;min-height:37px;padding-inline:6px}
+ .paper-actions{gap:6px}.paper-actions button,.paper-piles .paper-pick{padding:8px 12px;font-size:14px}
+ .paper-hand{gap:8px}.paper-hand canvas{width:clamp(55px,18vw,89px)}
+ .paper-hand button{font-size:12px}.paper-hand button span{max-width:19vw}
+}
+.paper-field button[aria-pressed=true]{
+  background:radial-gradient(closest-side,var(--paper) 65%,var(--amber) 68% 86%,var(--wax) 90%);
+  color:var(--wood);font-weight:700;
+}
+.paper-move[data-choose=true]{scroll-margin-block:6px}
+.paper-move .paper-actions{margin:9px 0 4px}
+.paper-move>small{display:block;line-height:1.45;text-wrap:balance}
+@media(orientation:landscape) and (max-height:600px){
+ .paper-move[data-choose=true]{display:grid;grid-template-columns:clamp(212px,100dvh - 112px,420px) minmax(0,1fr);
+   grid-template-rows:repeat(3,auto);align-items:center;justify-items:center;column-gap:10px}
+ .paper-move[data-choose=true] .paper-field{grid-area:1 / 1 / -1 / 2;width:100%}
+ .paper-move[data-choose=true]>:not(.paper-field){grid-column:2}
+ .paper-move[data-choose=true]>button{align-self:end}
+ .paper-move[data-choose=true] .paper-actions{align-self:start;margin:4px 0}
+}
+@media(max-width:460px) and (orientation:portrait){
+ .paper-hex:has([data-choose=true]){scroll-margin-block:6px}
+ .paper-hex:has([data-choose=true])>.paper-strip{display:grid;grid-template-columns:repeat(3,1fr);
+   column-gap:2px;font-size:clamp(11px,3.4vw,13px);row-gap:4px}
+}

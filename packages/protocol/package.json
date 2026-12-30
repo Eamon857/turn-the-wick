@@ -1,0 +1,24 @@
+{
+  "name": "@codex-table/protocol",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "codex-build": "./dist/index.js",
+      "default": "./src/index.ts"
+    },
+    "./client": {
+      "codex-build": "./dist/client.js",
+      "default": "./src/client.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.json --noEmit false --outDir dist --rewriteRelativeImportExtensions true"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

@@ -1,0 +1,1070 @@
+[
+  {
+    "id": "d01",
+    "name": "报丧鸟",
+    "crest": "鸦",
+    "tags": [
+      "血契",
+      "走私"
+    ],
+    "lootValue": 3,
+    "taint": 0,
+    "relicAbility": {
+      "hook": "onLoot",
+      "match": "机关",
+      "effectId": "GOLD",
+      "charges": 3,
+      "text": "有人卖[机关] +2金币"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "CURSE",
+      "text": "首富盲抽1张牌，只给别人看"
+    }
+  },
+  {
+    "id": "d02",
+    "name": "夜哨",
+    "crest": "鸦",
+    "tags": [
+      "机关"
+    ],
+    "lootValue": 4,
+    "taint": 1,
+    "relicAbility": {
+      "hook": "onCrisisReveal",
+      "match": "走私",
+      "effectId": "CLEANSE",
+      "charges": 3,
+      "text": "开出[走私]时 -2暗蚀"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "HOT",
+      "text": "首富+1暗蚀，最穷者-1暗蚀"
+    }
+  },
+  {
+    "id": "d03",
+    "name": "乌羽笔",
+    "crest": "鸦",
+    "tags": [
+      "走私"
+    ],
+    "lootValue": 5,
+    "taint": 2,
+    "relicAbility": {
+      "hook": "onSplit",
+      "match": "暗蚀",
+      "effectId": "OIL",
+      "charges": 2,
+      "text": "分[暗蚀]明牌 +1灯油+1金币"
+    },
+    "crisisOrInterrupt": {
+      "kind": "INTERRUPT",
+      "effectId": "CANCEL",
+      "text": "抵消本次灾祸"
+    }
+  },
+  {
+    "id": "d04",
+    "name": "骨笛",
+    "crest": "鸦",
+    "tags": [
+      "暗蚀"
+    ],
+    "lootValue": 6,
+    "taint": 2,
+    "relicAbility": {
+      "hook": "onLoot",
+      "match": "秘灯",
+      "effectId": "GOLD",
+      "charges": 3,
+      "text": "有人卖[秘灯] +2金币"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "TAX",
+      "text": "首富失去2金币"
+    }
+  },
+  {
+    "id": "d05",
+    "name": "黑邮戳",
+    "crest": "鸦",
+    "tags": [
+      "秘灯",
+      "机关"
+    ],
+    "lootValue": 4,
+    "taint": 1,
+    "relicAbility": {
+      "hook": "onBribe",
+      "match": "血契",
+      "effectId": "CLEANSE",
+      "charges": 2,
+      "text": "竞拍[血契] -2暗蚀"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "NEIGHBOR",
+      "text": "首富左右两侧各+1暗蚀"
+    }
+  },
+  {
+    "id": "d06",
+    "name": "啄眼面具",
+    "crest": "鸦",
+    "tags": [
+      "血契"
+    ],
+    "lootValue": 3,
+    "taint": 0,
+    "relicAbility": {
+      "hook": "onCrisis",
+      "match": "走私",
+      "effectId": "OIL",
+      "charges": 2,
+      "text": "你塞[走私]时 +1灯油+1金币"
+    },
+    "crisisOrInterrupt": {
+      "kind": "INTERRUPT",
+      "effectId": "REDIRECT",
+      "text": "把本次灾祸转给目标左边的人"
+    }
+  },
+  {
+    "id": "d07",
+    "name": "断线木偶",
+    "crest": "鸦",
+    "tags": [
+      "机关"
+    ],
+    "lootValue": 4,
+    "taint": 1,
+    "relicAbility": {
+      "hook": "onLoot",
+      "match": "暗蚀",
+      "effectId": "GOLD",
+      "charges": 3,
+      "text": "有人卖[暗蚀] +2金币"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "BARGAIN",
+      "text": "最穷者获得2金币"
+    }
+  },
+  {
+    "id": "d08",
+    "name": "吊钟舌",
+    "crest": "鸦",
+    "tags": [
+      "走私"
+    ],
+    "lootValue": 5,
+    "taint": 2,
+    "relicAbility": {
+      "hook": "onCompensate",
+      "match": "秘灯",
+      "effectId": "CLEANSE",
+      "charges": 2,
+      "text": "没抢到[秘灯]时 -2暗蚀"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "STORM",
+      "text": "未撤离者各+1暗蚀"
+    }
+  },
+  {
+    "id": "d09",
+    "name": "褪色丧帖",
+    "crest": "鸦",
+    "tags": [
+      "暗蚀",
+      "血契"
+    ],
+    "lootValue": 5,
+    "taint": 2,
+    "relicAbility": {
+      "hook": "onEndGame",
+      "match": "血契",
+      "effectId": "OIL",
+      "charges": 2,
+      "text": "结算时 +1灯油+1金币"
+    },
+    "crisisOrInterrupt": {
+      "kind": "INTERRUPT",
+      "effectId": "SHIELD",
+      "text": "立刻获得2点护盾"
+    }
+  },
+  {
+    "id": "d10",
+    "name": "渡鸦勋章",
+    "crest": "鸦",
+    "tags": [
+      "秘灯"
+    ],
+    "lootValue": 4,
+    "taint": 1,
+    "relicAbility": {
+      "hook": "onCrisisReveal",
+      "match": "机关",
+      "effectId": "GOLD",
+      "charges": 3,
+      "text": "开出[机关]时 +2金币"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "CURSE",
+      "text": "首富盲抽1张牌，只给别人看"
+    }
+  },
+  {
+    "id": "d11",
+    "name": "拾骨袋",
+    "crest": "鸦",
+    "tags": [
+      "血契"
+    ],
+    "lootValue": 3,
+    "taint": 0,
+    "relicAbility": {
+      "hook": "onRetire",
+      "match": "暗蚀",
+      "effectId": "CLEANSE",
+      "charges": 2,
+      "text": "撤离时 -2暗蚀"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "HOT",
+      "text": "首富+1暗蚀，最穷者-1暗蚀"
+    }
+  },
+  {
+    "id": "d12",
+    "name": "哑钟",
+    "crest": "鸦",
+    "tags": [
+      "机关"
+    ],
+    "lootValue": 5,
+    "taint": 2,
+    "relicAbility": {
+      "hook": "onLoot",
+      "match": "秘灯",
+      "effectId": "OIL",
+      "charges": 3,
+      "text": "有人卖[秘灯] +1灯油+1金币"
+    },
+    "crisisOrInterrupt": {
+      "kind": "INTERRUPT",
+      "effectId": "COUNTER",
+      "text": "抵消上一张反制，否则+1护盾"
+    }
+  },
+  {
+    "id": "d13",
+    "name": "狱卒的钥匙",
+    "crest": "钥",
+    "tags": [
+      "走私",
+      "秘灯"
+    ],
+    "lootValue": 4,
+    "taint": 1,
+    "relicAbility": {
+      "hook": "onLoot",
+      "match": "血契",
+      "effectId": "CLEANSE",
+      "charges": 3,
+      "text": "有人卖[血契] -2暗蚀"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "NEIGHBOR",
+      "text": "首富左右两侧各+1暗蚀"
+    }
+  },
+  {
+    "id": "d14",
+    "name": "锁匠指骨",
+    "crest": "钥",
+    "tags": [
+      "暗蚀"
+    ],
+    "lootValue": 5,
+    "taint": 2,
+    "relicAbility": {
+      "hook": "onBribe",
+      "match": "机关",
+      "effectId": "OIL",
+      "charges": 2,
+      "text": "竞拍[机关] +1灯油+1金币"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "BARGAIN",
+      "text": "最穷者获得2金币"
+    }
+  },
+  {
+    "id": "d15",
+    "name": "旧宅门环",
+    "crest": "钥",
+    "tags": [
+      "秘灯"
+    ],
+    "lootValue": 6,
+    "taint": 2,
+    "relicAbility": {
+      "hook": "onCrisis",
+      "match": "走私",
+      "effectId": "CREST",
+      "charges": 2,
+      "text": "你塞[走私]时 +1钥纹章"
+    },
+    "crisisOrInterrupt": {
+      "kind": "INTERRUPT",
+      "effectId": "CANCEL",
+      "text": "抵消本次灾祸"
+    }
+  },
+  {
+    "id": "d16",
+    "name": "铜簧",
+    "crest": "钥",
+    "tags": [
+      "血契"
+    ],
+    "lootValue": 4,
+    "taint": 1,
+    "relicAbility": {
+      "hook": "onLoot",
+      "match": "秘灯",
+      "effectId": "CLEANSE",
+      "charges": 3,
+      "text": "有人卖[秘灯] -2暗蚀"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "STORM",
+      "text": "未撤离者各+1暗蚀"
+    }
+  },
+  {
+    "id": "d17",
+    "name": "暗门图",
+    "crest": "钥",
+    "tags": [
+      "机关",
+      "暗蚀"
+    ],
+    "lootValue": 3,
+    "taint": 0,
+    "relicAbility": {
+      "hook": "onCompensate",
+      "match": "血契",
+      "effectId": "OIL",
+      "charges": 2,
+      "text": "没抢到[血契] +1灯油+1金币"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "CURSE",
+      "text": "首富盲抽1张牌，只给别人看"
+    }
+  },
+  {
+    "id": "d18",
+    "name": "无主钱匣",
+    "crest": "钥",
+    "tags": [
+      "走私"
+    ],
+    "lootValue": 4,
+    "taint": 1,
+    "relicAbility": {
+      "hook": "onEndGame",
+      "match": "机关",
+      "effectId": "CREST",
+      "charges": 2,
+      "text": "结算时 +1钥纹章"
+    },
+    "crisisOrInterrupt": {
+      "kind": "INTERRUPT",
+      "effectId": "REDIRECT",
+      "text": "把本次灾祸转给目标左边的人"
+    }
+  },
+  {
+    "id": "d19",
+    "name": "逆齿轮",
+    "crest": "钥",
+    "tags": [
+      "暗蚀"
+    ],
+    "lootValue": 5,
+    "taint": 2,
+    "relicAbility": {
+      "hook": "onCrisisReveal",
+      "match": "走私",
+      "effectId": "CLEANSE",
+      "charges": 3,
+      "text": "开出[走私]时 -2暗蚀"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "HOT",
+      "text": "首富+1暗蚀，最穷者-1暗蚀"
+    }
+  },
+  {
+    "id": "d20",
+    "name": "裂齿钳",
+    "crest": "钥",
+    "tags": [
+      "秘灯"
+    ],
+    "lootValue": 5,
+    "taint": 2,
+    "relicAbility": {
+      "hook": "onRetire",
+      "match": "暗蚀",
+      "effectId": "OIL",
+      "charges": 2,
+      "text": "撤离时 +1灯油+1金币"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "TAX",
+      "text": "首富失去2金币"
+    }
+  },
+  {
+    "id": "d21",
+    "name": "七孔锁",
+    "crest": "钥",
+    "tags": [
+      "血契",
+      "走私"
+    ],
+    "lootValue": 4,
+    "taint": 1,
+    "relicAbility": {
+      "hook": "onLoot",
+      "match": "机关",
+      "effectId": "CREST",
+      "charges": 3,
+      "text": "有人卖[机关] +1钥纹章"
+    },
+    "crisisOrInterrupt": {
+      "kind": "INTERRUPT",
+      "effectId": "SHIELD",
+      "text": "立刻获得2点护盾"
+    }
+  },
+  {
+    "id": "d22",
+    "name": "铁誓",
+    "crest": "钥",
+    "tags": [
+      "机关"
+    ],
+    "lootValue": 3,
+    "taint": 0,
+    "relicAbility": {
+      "hook": "onLoot",
+      "match": "走私",
+      "effectId": "CLEANSE",
+      "charges": 3,
+      "text": "有人卖[走私] -2暗蚀"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "NEIGHBOR",
+      "text": "首富左右两侧各+1暗蚀"
+    }
+  },
+  {
+    "id": "d23",
+    "name": "匣中匣",
+    "crest": "钥",
+    "tags": [
+      "走私"
+    ],
+    "lootValue": 5,
+    "taint": 2,
+    "relicAbility": {
+      "hook": "onCrisisReveal",
+      "match": "暗蚀",
+      "effectId": "OIL",
+      "charges": 3,
+      "text": "开出[暗蚀]时 +1灯油+1金币"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "BARGAIN",
+      "text": "最穷者获得2金币"
+    }
+  },
+  {
+    "id": "d24",
+    "name": "无字封条",
+    "crest": "钥",
+    "tags": [
+      "暗蚀"
+    ],
+    "lootValue": 3,
+    "taint": 0,
+    "relicAbility": {
+      "hook": "onSplit",
+      "match": "秘灯",
+      "effectId": "CREST",
+      "charges": 2,
+      "text": "分[秘灯]明牌时 +1钥纹章"
+    },
+    "crisisOrInterrupt": {
+      "kind": "INTERRUPT",
+      "effectId": "COUNTER",
+      "text": "抵消上一张反制，否则+1护盾"
+    }
+  },
+  {
+    "id": "d25",
+    "name": "剥皮刀",
+    "crest": "蛇",
+    "tags": [
+      "秘灯",
+      "机关"
+    ],
+    "lootValue": 5,
+    "taint": 2,
+    "relicAbility": {
+      "hook": "onLoot",
+      "match": "血契",
+      "effectId": "OIL",
+      "charges": 3,
+      "text": "有人卖[血契] +1灯油+1金币"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "CURSE",
+      "text": "首富盲抽1张牌，只给别人看"
+    }
+  },
+  {
+    "id": "d26",
+    "name": "青蛇胆",
+    "crest": "蛇",
+    "tags": [
+      "血契"
+    ],
+    "lootValue": 6,
+    "taint": 2,
+    "relicAbility": {
+      "hook": "onCompensate",
+      "match": "走私",
+      "effectId": "CREST",
+      "charges": 2,
+      "text": "没抢到[走私]时 +1蛇纹章"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "HOT",
+      "text": "首富+1暗蚀，最穷者-1暗蚀"
+    }
+  },
+  {
+    "id": "d27",
+    "name": "蜕衣",
+    "crest": "蛇",
+    "tags": [
+      "机关"
+    ],
+    "lootValue": 4,
+    "taint": 1,
+    "relicAbility": {
+      "hook": "onEndGame",
+      "match": "暗蚀",
+      "effectId": "GOLD",
+      "charges": 2,
+      "text": "结算时 +2金币"
+    },
+    "crisisOrInterrupt": {
+      "kind": "INTERRUPT",
+      "effectId": "CANCEL",
+      "text": "抵消本次灾祸"
+    }
+  },
+  {
+    "id": "d28",
+    "name": "双头银蛇",
+    "crest": "蛇",
+    "tags": [
+      "走私"
+    ],
+    "lootValue": 3,
+    "taint": 0,
+    "relicAbility": {
+      "hook": "onCrisisReveal",
+      "match": "秘灯",
+      "effectId": "OIL",
+      "charges": 3,
+      "text": "开出[秘灯]时 +1灯油+1金币"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "TAX",
+      "text": "首富失去2金币"
+    }
+  },
+  {
+    "id": "d29",
+    "name": "毒针",
+    "crest": "蛇",
+    "tags": [
+      "暗蚀",
+      "血契"
+    ],
+    "lootValue": 4,
+    "taint": 1,
+    "relicAbility": {
+      "hook": "onRetire",
+      "match": "血契",
+      "effectId": "CREST",
+      "charges": 2,
+      "text": "撤离时 +1蛇纹章"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "NEIGHBOR",
+      "text": "首富左右两侧各+1暗蚀"
+    }
+  },
+  {
+    "id": "d30",
+    "name": "咬尾戒",
+    "crest": "蛇",
+    "tags": [
+      "秘灯"
+    ],
+    "lootValue": 5,
+    "taint": 2,
+    "relicAbility": {
+      "hook": "onLoot",
+      "match": "机关",
+      "effectId": "GOLD",
+      "charges": 3,
+      "text": "有人卖[机关] +2金币"
+    },
+    "crisisOrInterrupt": {
+      "kind": "INTERRUPT",
+      "effectId": "REDIRECT",
+      "text": "把本次灾祸转给目标左边的人"
+    }
+  },
+  {
+    "id": "d31",
+    "name": "沙鳞",
+    "crest": "蛇",
+    "tags": [
+      "血契"
+    ],
+    "lootValue": 5,
+    "taint": 2,
+    "relicAbility": {
+      "hook": "onLoot",
+      "match": "暗蚀",
+      "effectId": "OIL",
+      "charges": 3,
+      "text": "有人卖[暗蚀] +1灯油+1金币"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "BARGAIN",
+      "text": "最穷者获得2金币"
+    }
+  },
+  {
+    "id": "d32",
+    "name": "盘蛇杖",
+    "crest": "蛇",
+    "tags": [
+      "机关"
+    ],
+    "lootValue": 4,
+    "taint": 1,
+    "relicAbility": {
+      "hook": "onCrisisReveal",
+      "match": "秘灯",
+      "effectId": "CREST",
+      "charges": 3,
+      "text": "开出[秘灯]时 +1蛇纹章"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "STORM",
+      "text": "未撤离者各+1暗蚀"
+    }
+  },
+  {
+    "id": "d33",
+    "name": "缺口药盏",
+    "crest": "蛇",
+    "tags": [
+      "走私",
+      "秘灯"
+    ],
+    "lootValue": 3,
+    "taint": 0,
+    "relicAbility": {
+      "hook": "onSplit",
+      "match": "血契",
+      "effectId": "GOLD",
+      "charges": 2,
+      "text": "分[血契]明牌时 +2金币"
+    },
+    "crisisOrInterrupt": {
+      "kind": "INTERRUPT",
+      "effectId": "SHIELD",
+      "text": "立刻获得2点护盾"
+    }
+  },
+  {
+    "id": "d34",
+    "name": "赤牙",
+    "crest": "蛇",
+    "tags": [
+      "暗蚀"
+    ],
+    "lootValue": 5,
+    "taint": 2,
+    "relicAbility": {
+      "hook": "onLoot",
+      "match": "机关",
+      "effectId": "OIL",
+      "charges": 3,
+      "text": "有人卖[机关] +1灯油+1金币"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "CURSE",
+      "text": "首富盲抽1张牌，只给别人看"
+    }
+  },
+  {
+    "id": "d35",
+    "name": "眠蛇香",
+    "crest": "蛇",
+    "tags": [
+      "秘灯"
+    ],
+    "lootValue": 3,
+    "taint": 0,
+    "relicAbility": {
+      "hook": "onBribe",
+      "match": "走私",
+      "effectId": "CREST",
+      "charges": 2,
+      "text": "竞拍[走私] +1蛇纹章"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "HOT",
+      "text": "首富+1暗蚀，最穷者-1暗蚀"
+    }
+  },
+  {
+    "id": "d36",
+    "name": "盲蛇卵",
+    "crest": "蛇",
+    "tags": [
+      "血契"
+    ],
+    "lootValue": 4,
+    "taint": 1,
+    "relicAbility": {
+      "hook": "onCrisis",
+      "match": "秘灯",
+      "effectId": "GOLD",
+      "charges": 2,
+      "text": "你塞[秘灯]时 +2金币"
+    },
+    "crisisOrInterrupt": {
+      "kind": "INTERRUPT",
+      "effectId": "COUNTER",
+      "text": "抵消上一张反制，否则+1护盾"
+    }
+  },
+  {
+    "id": "d37",
+    "name": "月蚀盘",
+    "crest": "月",
+    "tags": [
+      "机关",
+      "暗蚀"
+    ],
+    "lootValue": 6,
+    "taint": 2,
+    "relicAbility": {
+      "hook": "onCrisisReveal",
+      "match": "血契",
+      "effectId": "CREST",
+      "charges": 3,
+      "text": "开出[血契]时 +1月纹章"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "NEIGHBOR",
+      "text": "首富左右两侧各+1暗蚀"
+    }
+  },
+  {
+    "id": "d38",
+    "name": "冷焰",
+    "crest": "月",
+    "tags": [
+      "走私"
+    ],
+    "lootValue": 4,
+    "taint": 1,
+    "relicAbility": {
+      "hook": "onRetire",
+      "match": "机关",
+      "effectId": "GOLD",
+      "charges": 2,
+      "text": "撤离时 +2金币"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "BARGAIN",
+      "text": "最穷者获得2金币"
+    }
+  },
+  {
+    "id": "d39",
+    "name": "望潮镜",
+    "crest": "月",
+    "tags": [
+      "暗蚀"
+    ],
+    "lootValue": 3,
+    "taint": 0,
+    "relicAbility": {
+      "hook": "onLoot",
+      "match": "走私",
+      "effectId": "CLEANSE",
+      "charges": 3,
+      "text": "有人卖[走私] -2暗蚀"
+    },
+    "crisisOrInterrupt": {
+      "kind": "INTERRUPT",
+      "effectId": "CANCEL",
+      "text": "抵消本次灾祸"
+    }
+  },
+  {
+    "id": "d40",
+    "name": "残历",
+    "crest": "月",
+    "tags": [
+      "秘灯"
+    ],
+    "lootValue": 4,
+    "taint": 1,
+    "relicAbility": {
+      "hook": "onLoot",
+      "match": "暗蚀",
+      "effectId": "CREST",
+      "charges": 3,
+      "text": "有人卖[暗蚀] +1月纹章"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "STORM",
+      "text": "未撤离者各+1暗蚀"
+    }
+  },
+  {
+    "id": "d41",
+    "name": "银烛泪",
+    "crest": "月",
+    "tags": [
+      "血契",
+      "走私"
+    ],
+    "lootValue": 5,
+    "taint": 2,
+    "relicAbility": {
+      "hook": "onCrisisReveal",
+      "match": "机关",
+      "effectId": "GOLD",
+      "charges": 3,
+      "text": "开出[机关]时 +2金币"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "CURSE",
+      "text": "首富盲抽1张牌，只给别人看"
+    }
+  },
+  {
+    "id": "d42",
+    "name": "蒙尘星图",
+    "crest": "月",
+    "tags": [
+      "机关"
+    ],
+    "lootValue": 5,
+    "taint": 2,
+    "relicAbility": {
+      "hook": "onSplit",
+      "match": "走私",
+      "effectId": "CLEANSE",
+      "charges": 2,
+      "text": "分[走私]明牌时 -2暗蚀"
+    },
+    "crisisOrInterrupt": {
+      "kind": "INTERRUPT",
+      "effectId": "REDIRECT",
+      "text": "把本次灾祸转给目标左边的人"
+    }
+  },
+  {
+    "id": "d43",
+    "name": "破晓手札",
+    "crest": "月",
+    "tags": [
+      "走私"
+    ],
+    "lootValue": 4,
+    "taint": 1,
+    "relicAbility": {
+      "hook": "onLoot",
+      "match": "暗蚀",
+      "effectId": "CREST",
+      "charges": 3,
+      "text": "有人卖[暗蚀] +1月纹章"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "HOT",
+      "text": "首富+1暗蚀，最穷者-1暗蚀"
+    }
+  },
+  {
+    "id": "d44",
+    "name": "井中月",
+    "crest": "月",
+    "tags": [
+      "暗蚀"
+    ],
+    "lootValue": 3,
+    "taint": 0,
+    "relicAbility": {
+      "hook": "onBribe",
+      "match": "秘灯",
+      "effectId": "GOLD",
+      "charges": 2,
+      "text": "竞拍[秘灯] +2金币"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "TAX",
+      "text": "首富失去2金币"
+    }
+  },
+  {
+    "id": "d45",
+    "name": "枯藤冠",
+    "crest": "月",
+    "tags": [
+      "秘灯",
+      "机关"
+    ],
+    "lootValue": 5,
+    "taint": 2,
+    "relicAbility": {
+      "hook": "onCrisis",
+      "match": "血契",
+      "effectId": "CLEANSE",
+      "charges": 2,
+      "text": "你塞[血契]时 -2暗蚀"
+    },
+    "crisisOrInterrupt": {
+      "kind": "INTERRUPT",
+      "effectId": "SHIELD",
+      "text": "立刻获得2点护盾"
+    }
+  },
+  {
+    "id": "d46",
+    "name": "月下密约",
+    "crest": "月",
+    "tags": [
+      "血契"
+    ],
+    "lootValue": 3,
+    "taint": 0,
+    "relicAbility": {
+      "hook": "onLoot",
+      "match": "走私",
+      "effectId": "CREST",
+      "charges": 3,
+      "text": "有人卖[走私] +1月纹章"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "NEIGHBOR",
+      "text": "首富左右两侧各+1暗蚀"
+    }
+  },
+  {
+    "id": "d47",
+    "name": "夜巡灯",
+    "crest": "月",
+    "tags": [
+      "机关"
+    ],
+    "lootValue": 4,
+    "taint": 1,
+    "relicAbility": {
+      "hook": "onCompensate",
+      "match": "暗蚀",
+      "effectId": "GOLD",
+      "charges": 2,
+      "text": "没抢到[暗蚀]时 +2金币"
+    },
+    "crisisOrInterrupt": {
+      "kind": "CRISIS",
+      "effectId": "BARGAIN",
+      "text": "最穷者获得2金币"
+    }
+  },
+  {
+    "id": "d48",
+    "name": "薄暮怀表",
+    "crest": "月",
+    "tags": [
+      "走私"
+    ],
+    "lootValue": 5,
+    "taint": 2,
+    "relicAbility": {
+      "hook": "onEndGame",
+      "match": "秘灯",
+      "effectId": "CLEANSE",
+      "charges": 2,
+      "text": "结算时 -2暗蚀"
+    },
+    "crisisOrInterrupt": {
+      "kind": "INTERRUPT",
+      "effectId": "COUNTER",
+      "text": "抵消上一张反制，否则+1护盾"
+    }
+  }
+]

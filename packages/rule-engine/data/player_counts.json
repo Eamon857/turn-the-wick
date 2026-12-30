@@ -1,0 +1,54 @@
+{
+  "3": {
+    "startingGold": 6,
+    "starterCards": 2,
+    "startingFuel": 2,
+    "erosion": 1,
+    "handLimit": 7,
+    "consolation": 2,
+    "pressure": 5,
+    "boxGold": 3,
+    "sleeveGold": 2,
+    "lateSeatBonus": 0,
+    "riskPremium": 2
+  },
+  "4": {
+    "startingGold": 6,
+    "starterCards": 2,
+    "startingFuel": 2,
+    "erosion": 2,
+    "handLimit": 7,
+    "consolation": 2,
+    "pressure": 6,
+    "boxGold": 3,
+    "sleeveGold": 2,
+    "lateSeatBonus": 0,
+    "riskPremium": 0
+  },
+  "5": {
+    "startingGold": 7,
+    "starterCards": 2,
+    "startingFuel": 2,
+    "erosion": 1,
+    "handLimit": 7,
+    "consolation": 2,
+    "pressure": 7,
+    "boxGold": 3,
+    "sleeveGold": 2,
+    "lateSeatBonus": 0,
+    "riskPremium": 0
+  },
+  "6": {
+    "startingGold": 7,
+    "starterCards": 2,
+    "startingFuel": 2,
+    "erosion": 1,
+    "handLimit": 7,
+    "consolation": 2,
+    "pressure": 8,
+    "boxGold": 3,
+    "sleeveGold": 2,
+    "lateSeatBonus": 1,
+    "riskPremium": 0
+  }
+}
