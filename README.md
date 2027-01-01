@@ -1,24 +1,46 @@
 <div align="center">
 
-<a href="https://eamon857.github.io/turn-the-wick/?practice=1"><img src="docs/images/cover.jpg" width="100%" alt="拨灯见鬼 · TURN THE WICK · 暖灯分金，蓝灯见蚀。"></a>
+<a href="https://eamon857.github.io/turn-the-wick/?solo=1"><img width="100%" src="docs/images/play.jpg" alt="拨灯见鬼 · TURN THE WICK · 入席对战三名 AI"></a>
 
-### [**▶ 在线试玩 · 90 秒新手教程**](https://eamon857.github.io/turn-the-wick/?practice=1)
+### [▶ 入席对战三名 AI](https://eamon857.github.io/turn-the-wick/?solo=1)
 
-[直接开局 · 对战三名 AI](https://eamon857.github.io/turn-the-wick/?solo=1)　·　[手机轻量试玩](https://eamon857.github.io/turn-the-wick/?solo=1#lite)　·　[沉沙棋局](https://eamon857.github.io/turn-the-wick/?solo=sand)
+**暗牌竞价　·　3–6 人桌游　·　公开试玩为单人桌**
 
-免登录，点开就能玩。试玩在你的浏览器中运行，刷新会重新开局。
-
-**3–6 人联机桌游　·　手机与电脑同桌　·　单人可加 AI　·　无需开麦**
-
-[English](README.en.md)　⁕　[和朋友联机](#和朋友联机)　⁕　[怎么玩](#怎么玩)　⁕　[参与开发](CONTRIBUTING.md)　⁕　[MIT](LICENSE)
+[90 秒新手教程](https://eamon857.github.io/turn-the-wick/?practice=1)　·　[手机轻量版](https://eamon857.github.io/turn-the-wick/?solo=1#lite)　·　[沉沙棋局](https://eamon857.github.io/turn-the-wick/?solo=sand)　·　[和朋友联机](#和朋友联机)　·　[English](README.en.md)
 
 </div>
 
-你已经攒了三枚鸦纹章。再拿一枚，光是成套奖励就能多 **7 分**。
+## 第四枚鸦纹章，值不值得赌？
 
-掌灯人把最后一只鸦摆到你面前，悄悄往下面压了一张暗牌。刚才，只有他拨亮过蓝灯。
+你已经攒了三枚鸦纹章，值 **8 分**。第四枚能让它们一共值 **15 分**。掌灯人偏偏把最后一枚鸦纹章和一张暗牌放在同一堆。
 
-**这堆牌，你愿意出几金？**
+蓝灯刚刚熄灭。只有他看过那张牌上的暗蚀标记。
+
+<p align="center"><img width="100%" src="docs/images/blue.jpg" alt="蓝灯照亮牌桌，掌灯人可以查看暗牌上的标记。"></p>
+
+**出高价把这堆买走，还是让给下家？** 终局先淘汰暗蚀最高的人。哪怕你账面第一，哪怕你早已撤离，都逃不过这次清算。
+
+## 一盏灯，四次选择
+
+1. **分堆。** 轮到你掌灯，花灯油照暗牌，把好牌和风险搭在一起。别人先挑，剩下的归你。
+2. **抢堆。** 大家同时选。撞上同一堆就出价，掌灯人决定卖给谁，并收走那笔金币。
+3. **用牌。** 卖牌换金币和纹章，装进木槽等技能发动，或打出第三种效果。你也可以往暗箱里塞一场灾祸。
+4. **撤离。** 正式局从第四轮起能拉杆离桌。每走一个人，留下的人下一轮就更危险。躲过终局淘汰的人再比金币、纹章套分和封存技能分。
+
+<p align="center"><img width="100%" src="docs/images/table.jpg" alt="暖灯下选中盘蛇杖，在卖牌、装备技能和暗箱之间取舍。"></p>
+
+<details>
+<summary><strong>加一条「消标」堂规。两位朋友各出 4 金，你出 2 金，谁拿走这堆？</strong></summary>
+
+**你拿走。** 两个 4 金互相抵消，2 金成了剩下的最高价。开「十三堂规」时可以从 14 条里挑最多 3 条组合。换成「沉沙棋局」，还要掷骰抢工位，在沙盘塌落前占住中心。
+
+</details>
+
+### 第一次入席
+
+[跟着教程拨一次灯](https://eamon857.github.io/turn-the-wick/?practice=1)，用两轮学会分堆、出牌和撤离。公开试玩在浏览器本地运行，免登录，刷新后重新开局。
+
+<p align="center"><img width="100%" src="docs/images/tutorial.jpg" alt="教程首轮，点击桌上的油灯查看暗牌。"></p>
 
 ## 和朋友联机
 
@@ -33,34 +55,15 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-打开 [游戏首页](http://localhost:5173/)。游戏界面为简体中文。
+在桌主电脑打开 `http://localhost:5173/`。游戏界面为简体中文。
 
-- **第一次玩**　进[新手教程](http://localhost:5173/?practice=1)，两轮学会分堆、出牌和撤离。想直接开局就[和三名 AI 试一桌](http://localhost:5173/?solo=1)。
 - **朋友在身边**　连接同一可信局域网，点「创建房间」，分享桌内二维码或链接。凑齐 3–6 席后，其他人点「准备入席」，桌主点「开始对局」。人少可以添加 AI。
 - **手机跑不动 3D**　首页右上角切到「轻量牌桌」。两种画面能在同一桌玩。
 
 > 开发服务默认监听局域网。请勿将开发端口直接暴露到公网。这里提供可自行运行的源码，仓库不连接任何私人牌桌。
 
-## 怎么玩
-
-![实机画面 · 掌灯人拨亮蓝灯，检查暗牌上的星点](docs/images/blue.jpg)
-
-| 一轮里的四个决定 | 你在算什么 |
-| --- | --- |
-| **拨灯分堆** | 掌灯人花灯油查看暗蚀标记，把明牌和暗牌搭配分堆。别人先挑，你最后拿。 |
-| **秘密抢堆** | 其他人同时选堆。撞堆就出价，掌灯人决定给谁，并收走中选者的金币。 |
-| **出牌开箱** | 卖牌拿金币和纹章，装进木槽等技能触发，或用第三种效果。有人往暗箱塞灾祸，有人留着反制。 |
-| **留下或撤离** | 正式局从第 4 轮起可以拉杆离桌。每多一人撤离，留下的人下一轮就更危险。 |
-
-**最后才算总账。** 标准局先淘汰暗蚀最高者，撤离也躲不过这一步。其余玩家再比金币、纹章套分和封存技能分。四枚同纹章值 15 分，三枚只值 8 分。
-
-![实机画面 · 选中盘蛇杖，在卖牌、装技能和暗箱之间取舍](docs/images/table.jpg)
-
-### 换个规矩再来一局
-
-**暗灯分金** 适合第一桌。熟悉后试试 **沉沙棋局**，掷骰抢工位，在六边形沙盘塌落前争夺中心。**十三堂规** 可从 14 条规则里选最多 3 条。
-
-> **全桌关麦，试试「消标」。** 选「十三堂规」并勾选「消标」。同价出局，剩下的最高价获胜。两人都出 4 金，你出 2 金，反倒是你拿走这堆牌。
+<details>
+<summary>规则引擎、联机服务与美术制作</summary>
 
 ## 从哪里读代码
 
@@ -74,4 +77,10 @@ pnpm dev
 
 欢迎带着一局具体的牌来提 [Issue](https://github.com/Eamon857/turn-the-wick/issues)。最有用的反馈是你当时看到了什么、想做什么，以及哪一步和预想不同。
 
-[开发与测试](CONTRIBUTING.md)　·　[素材来源及字体许可](ASSETS.md)　·　[MIT License](LICENSE)
+</details>
+
+[参与开发](CONTRIBUTING.md)　·　[素材与字体许可](ASSETS.md)　·　[MIT](LICENSE)
+
+---
+
+<p align="center">换一桌　·　<a href="https://github.com/Eamon857/dead-spin">空膛加注 · 吹牛抓鬼</a>　 / 　<a href="https://github.com/Eamon857/blind-skies">盲空 · 双人空战</a></p>
