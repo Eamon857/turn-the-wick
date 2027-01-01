@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: turn-the-wick-example
+    runtime: docker
+    rootDir: deploy/render
+    plan: free
+    region: singapore
+    autoDeployTrigger: 'off'
+    healthCheckPath: /health
+    envVars:
+      - key: LANTERN_CREW_KEY
+        generateValue: true
+      - key: INVITE_SHA256
+        sync: false
