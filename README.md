@@ -4,9 +4,11 @@
 
 ### [▶ 入席对战三名 AI](https://eamon857.github.io/turn-the-wick/?solo=1)
 
-**暗牌竞价　·　3–6 人桌游　·　公开试玩为单人桌**
+**3–6 人暗牌竞价 · 在线试玩为单人桌**
 
-[90 秒新手教程](https://eamon857.github.io/turn-the-wick/?practice=1)　·　[手机轻量版](https://eamon857.github.io/turn-the-wick/?solo=1#lite)　·　[沉沙棋局](https://eamon857.github.io/turn-the-wick/?solo=sand)　·　[和朋友联机](#和朋友联机)　·　[English](README.en.md)
+[90 秒新手教程](https://eamon857.github.io/turn-the-wick/?practice=1) · [手机轻量版](https://eamon857.github.io/turn-the-wick/?solo=1#lite) · [沉沙棋局](https://eamon857.github.io/turn-the-wick/?solo=sand)
+
+[和朋友联机](#和朋友联机) · [English](README.en.md)
 
 </div>
 
